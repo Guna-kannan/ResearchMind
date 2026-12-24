@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.venv/
+__pycache__/
+*.db*
+models/
+
+.DS_Store
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
