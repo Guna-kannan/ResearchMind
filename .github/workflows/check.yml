@@ -1,0 +1,20 @@
+name: local checks
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci && npm run build
+      - run: pip install -r ai-service/requirements.txt
+      - run: python evaluation/benchmark.py
+      - run: |
+          python -m uvicorn main:app --app-dir ai-service &
+          node dist/server.js &
+          API_ONLY=1 python evaluation/check.py

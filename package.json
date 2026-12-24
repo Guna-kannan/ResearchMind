@@ -1,0 +1,32 @@
+{
+  "name": "researchmind",
+  "private": true,
+  "scripts": {
+    "build": "tsc && vite build frontend",
+    "start": "node dist/server.js",
+    "dev": "vite frontend"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "react": "^19",
+    "react-dom": "^19",
+    "jsonwebtoken": "^9",
+    "pg": "^8",
+    "express": "^5",
+    "multer": "^2"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "~5.9.3",
+    "vite": "^7",
+    "@types/express": "^5",
+    "@types/jsonwebtoken": "^9",
+    "@types/pg": "^8"
+  }
+}
